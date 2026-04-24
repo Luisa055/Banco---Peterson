@@ -1,0 +1,305 @@
+/* ========================================= */
+/* 1. Reset e Estilos Globais                */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte padrão limpa */
+}
+
+body {
+    background-color: #ededed; /* Fundo cinza claro da página inteira */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Impede rolagem na página principal */
+}
+
+
+.app-container {
+    width: 100%;
+    max-width: 420px; /* Largura simulando uma tela de celular/tablet */
+    height: 90vh; /* Altura da 'tela' */
+    background: linear-gradient(135deg, #6c4f8d 0%, #3e1b8c 100%); /* Gradiente roxo de fundo */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden; /* Garante que as telas fiquem dentro do container */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Faixa vermelha decorativa do topo (da imagem_0.png) */
+.app-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background-color: #cc3333; /* Cor vermelha */
+    z-index: 10;
+}
+
+/* Linhas técnicas de fundo (simulação simples) */
+.app-container::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.screen {
+    position: absolute;
+    top: 15px; /* Compensa a faixa vermelha */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 15px);
+    opacity: 0; /* Começa invisível */
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease; /* Transição suave */
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.screen.active {
+    opacity: 1; /* Mostra a tela ativa */
+    visibility: visible;
+}
+
+
+
+/* O cartão com efeito de vidro polido */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1); /* Branco translúcido */
+    backdrop-filter: blur(10px); /* Efeito de borrão */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* Estilos de Texto */
+h1 {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.emoji-money-bag {
+    font-size: 30px;
+}
+
+.subtitle, .card-label {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.card-label {
+    margin-bottom: 5px;
+}
+
+/* Entradas de Texto (Inputs) */
+input[type="number"] {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.9); /* Fundo quase branco */
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input[type="number"]::placeholder {
+    color: #999;
+}
+
+/* Botões */
+button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:active {
+    transform: scale(0.98); /* Efeito de clique */
+}
+
+.btn-primary {
+    background-color: #00bef1; /* Azul ciano brilhante */
+    color: #001a33; /* Texto azul escuro */
+    box-shadow: 0 4px 10px rgba(0, 190, 241, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 15px rgba(0, 190, 241, 0.5);
+}
+
+
+
+#screen-dashboard {
+    justify-content: flex-start;
+}
+
+.header-outside {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.bank-name {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.welcome-user {
+    font-size: 16px;
+    color: #f0f0f0;
+}
+
+.balance-value {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.user-avatar-placeholder {
+    font-size: 24px;
+    color: #3e1b8c;
+    background-color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-deposit {
+    background-color: #2fb574; /* Verde da imagem */
+    color: white;
+}
+
+.btn-pix {
+    background-color: #ee5d42; /* Laranja/Vermelho da imagem */
+    color: white;
+}
+
+/* Seção de Atividade Recente */
+.recent-activity {
+    margin-top: 10px;
+    flex-grow: 1; /* Ocupa o espaço restante */
+    display: flex;
+    flex-direction: column;
+}
+
+.recent-activity h2 {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+#activity-list {
+    list-style: none;
+    overflow-y: auto; /* Permite rolagem apenas na lista de atividades */
+    padding-right: 5px; /* Espaço para a barra de rolagem */
+}
+
+#activity-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+#activity-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+}
+
+#activity-list li {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+#activity-list li .icon {
+    margin-right: 10px;
+    font-size: 16px;
+    display: inline-block;
+    width: 20px;
+    text-align: center;
+}
+
+/* Cores dos Ícones de Atividade */
+#activity-list li .icon.deposito {
+    color: #f1c40f; /* Amarelo ouro para depósito */
+}
+
+#activity-list li .icon.pix {
+    color: #e74c3c; /* Vermelho vibrante para PIX */
+}
+
+/* Botão de Reset (Opcional) */
+.btn-reset {
+    margin-top: 20px;
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #b0b0b0;
+    padding: 10px;
+    font-size: 12px;
+    width: auto;
+    align-self: center;
+}
+.btn-reset:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}

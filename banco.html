@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBanco - O Banco do Aluno</title>
+    <link rel="stylesheet" href="banco.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div id="screen-welcome" class="screen active">
+            <div class="glass-card">
+                <div class="header">
+                    <span class="emoji-money-bag">💰</span>
+                    <h1>Bem-vindo ao<br>Banco Dev Sesi</h1>
+                </div>
+                <p class="subtitle">Para começar, qual o seu saldo inicial?</p>
+                
+                <input type="number" id="initial-balance-input" placeholder="Ex: 5000">
+                
+                <button id="btn-open-account" class="btn-primary">Abrir Minha Conta</button>
+            </div>
+        </div>
+
+        <div id="screen-dashboard" class="screen">
+            <div class="header-outside">
+                <p class="bank-name">DevBanco</p>
+                <p class="welcome-user">Olá, Ana Carolina,seja bem-vinda! 🚀</p>
+            </div>
+
+            <div class="glass-card">
+                <p class="card-label">Saldo em conta</p>
+                <p class="balance-value">R$ <span id="current-balance">0,00</span></p>
+                <span class="user-avatar-placeholder">👤</span> <input type="number" id="transaction-amount-input" placeholder="R$ 0,00">
+                
+                <div class="action-buttons">
+                    <button id="btn-deposit" class="btn-deposit">Depositar</button>
+                    <button id="btn-pay-pix" class="btn-pix">Pagar PIX</button>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Atividade Recente</h2>
+                <ul id="activity-list">
+                    </ul>
+            </div>
+            
+            <button id="btn-reset" class="btn-reset">Sair</button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Variáveis de Estado (para guardar os dados) ---
+        let saldoAtual = 0;
+
+        // --- Referências aos elementos da tela ---
+        const screenWelcome = document.getElementById('screen-welcome');
+        const screenDashboard = document.getElementById('screen-dashboard');
+        
+        const initialBalanceInput = document.getElementById('initial-balance-input');
+        const currentBalanceSpan = document.getElementById('current-balance');
+        const transactionAmountInput = document.getElementById('transaction-amount-input');
+        const activityList = document.getElementById('activity-list');
+
+        // --- Funções de Navegação ---
+        function showScreen(screenId) {
+            // Esconde todas as telas
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Mostra a tela desejada
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // --- Funções de Atualização da Interface ---
+        function formatarMoeda(valor) {
+            return valor.toFixed(2).replace('.', ',');
+        }
+
+        function atualizarSaldo() {
+            currentBalanceSpan.textContent = formatarMoeda(saldoAtual);
+        }
+
+        function adicionarAtividade(tipo, valor) {
+            const li = document.createElement('li');
+            const iconSpan = document.createElement('span');
+            iconSpan.classList.add('icon', tipo.toLowerCase());
+            
+            let textoTransacao = '';
+            if (tipo === 'Deposito') {
+                iconSpan.textContent = '💰';
+                textoTransacao = ` Depósito: + R$ ${formatarMoeda(valor)}`;
+            } else if (tipo === 'PIX') {
+                iconSpan.textContent = '💸'; // Usando emoji de dinheiro voando para PIX
+                textoTransacao = ` Pagar PIX: - R$ ${formatarMoeda(valor)}`;
+            }
+
+            li.appendChild(iconSpan);
+            li.appendChild(document.createTextNode(textoTransacao));
+            
+            // Adiciona no topo da lista
+            activityList.insertBefore(li, activityList.firstChild);
+        }
+
+        // --- Lógica de Negócio (EventListeners) ---
+
+        // 1. Abrir Conta
+        document.getElementById('btn-open-account').addEventListener('click', () => {
+            const valorInicial = parseFloat(initialBalanceInput.value);
+            
+            if (!isNaN(valorInicial) && valorInicial >= 0) {
+                saldoAtual = valorInicial;
+                atualizarSaldo();
+                activityList.innerHTML = ''; // Limpa atividades anteriores
+                // Adiciona a atividade inicial
+                adicionarAtividade('Deposito', valorInicial);
+                showScreen('screen-dashboard');
+            } else {
+                alert('Por favor, insira um valor de saldo inicial válido.');
+            }
+        });
+
+        // 2. Depositar
+        document.getElementById('btn-deposit').addEventListener('click', () => {
+            const valor = parseFloat(transactionAmountInput.value);
+            
+            if (!isNaN(valor) && valor > 0) {
+                saldoAtual += valor;
+                atualizarSaldo();
+                adicionarAtividade('Deposito', valor);
+                transactionAmountInput.value = ''; // Limpa o campo
+            } else {
+                alert('Por favor, insira um valor de depósito válido.');
+            }
+        });
+
+        // 3. Pagar PIX
+        document.getElementById('btn-pay-pix').addEventListener('click', () => {
+            const valor = parseFloat(transactionAmountInput.value);
+            
+            if (!isNaN(valor) && valor > 0 && valor <= saldoAtual) {
+                saldoAtual -= valor;
+                atualizarSaldo();
+                adicionarAtividade('PIX', valor);
+                transactionAmountInput.value = ''; // Limpa o campo
+            } else if (valor > saldoAtual) {
+                alert('Saldo insuficiente para realizar este PIX.');
+            } else {
+                alert('Por favor, insira um valor de PIX válido.');
+            }
+        });
+        
+        // 4. Sair (Reiniciar)
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            saldoAtual = 0;
+            initialBalanceInput.value = '';
+            showScreen('screen-welcome');
+        });
+
+    </script>
+</body>
+</html>
